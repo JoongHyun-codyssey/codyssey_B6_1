@@ -15,7 +15,7 @@
 
 [기본 조회](#기본-조회) · [조인](#조인) · [집계](#집계) · [서브쿼리](#서브쿼리) · [수정과 삭제](#수정과-삭제) · [인덱스](#인덱스)
 
-[SQL 원본](03_queries.sql) · [결과 TXT](results/) · [스크린샷 15장](results/screenshots/)
+[SQL 구문 모음](log.md) · [SQL 원본](03_queries.sql) · [결과 TXT](results/) · [스크린샷 15장](results/screenshots/)
 
 MySQL 9.0.1 CLI에서 `--html --verbose`로 실행한 SQL과 결과 표에 제목과 서식을 적용해 Chrome에서 캡처했다. 각 쿼리 아래의 **실행 화면 보기**를 펼치면 이미지를 확인할 수 있다.
 
