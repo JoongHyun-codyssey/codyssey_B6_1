@@ -1,0 +1,23 @@
+Q15. MySQL에서 이용 시작일 인덱스의 효과 비교
+MySQL 9.0.1 | boxing_db | 03_queries.sql
+
+EXPLAIN과 SHOW INDEX는 비교에 필요한 열만 표시했다.
+
+인덱스 생성 전 · 2026년 11월 (EXPLAIN)
+type | possible_keys | key | key_len | rows | filtered | Extra
+ALL | NULL | NULL | NULL | 25 | 11.11 | Using where
+
+생성한 인덱스 (SHOW INDEX)
+Table | Key_name | Column_name | Index_type | Visible
+registrations | idx_registrations_start_date | start_date | BTREE | YES
+
+인덱스 생성 후 · 2026년 11월 (EXPLAIN)
+type | possible_keys | key | key_len | rows | filtered | Extra
+range | idx_registrations_start_date | idx_registrations_start_date | 3 | 12 | 100.00 | Using index condition
+
+2026-11-01 하루 (EXPLAIN ANALYZE)
+-> Index lookup on registrations using idx_registrations_start_date (start_date=DATE'2026-11-01')  (cost=0.35 rows=1) (actual time=0.00354..0.00392 rows=1 loops=1)
+
+2020-01-01 ~ 2030-12-31 (EXPLAIN ANALYZE)
+-> Filter: (registrations.start_date between '2020-01-01' and '2030-12-31')  (cost=2.75 rows=25) (actual time=0.00679..0.0125 rows=25 loops=1)
+    -> Table scan on registrations  (cost=2.75 rows=25) (actual time=0.00604..0.00767 rows=25 loops=1)
